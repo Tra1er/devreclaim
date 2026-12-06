@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "roots": [
+    "C:/Users/demo/projects",
+    "C:/Users/demo/.codex/worktrees"
+  ],
+  "cancelled": false,
+  "seconds": 4.2,
+  "counts": {
+    "files": 121842,
+    "directories": 15439,
+    "matches": 7,
+    "bytes": 59914793779,
+    "review_bytes": 29098403428,
+    "protected_bytes": 15354508082,
+    "errors": 0,
+    "skipped_links_or_mounts": 23,
+    "skipped_hardlinks": 112,
+    "skipped_git_metadata": 8
+  },
+  "categories": {
+    "Dependencies": {
+      "bytes": 16750372453,
+      "items": 2
+    },
+    "Agent workspaces": {
+      "bytes": 11166914969,
+      "items": 1
+    },
+    "Build outputs": {
+      "bytes": 7408818585,
+      "items": 2
+    },
+    "Tool caches": {
+      "bytes": 4939212390,
+      "items": 1
+    },
+    "Agent history": {
+      "bytes": 4187593113,
+      "items": 1
+    }
+  },
+  "items": [
+    {
+      "path": "C:/Users/demo/projects/storefront/node_modules",
+      "category": "Dependencies",
+      "risk": "rebuild",
+      "reason": "Installed dependencies or virtual environment",
+      "advice": "Confirm dependency manifests and lockfiles exist; reinstall with the original package manager if needed.",
+      "bytes": 13314398617,
+      "files": 48218,
+      "modified": 1794500000,
+      "partial": false
+    },
+    {
+      "path": "C:/Users/demo/.codex/worktrees",
+      "category": "Agent workspaces",
+      "risk": "protect",
+      "reason": "Agent-managed workspace or worktree directory",
+      "advice": "May contain uncommitted changes or unique commits. Inspect in the original agent and Git before any removal.",
+      "bytes": 11166914969,
+      "files": 29647,
+      "modified": 1794660000,
+      "partial": false
+    },
+    {
+      "path": "C:/Users/demo/projects/storefront/.next",
+      "category": "Build outputs",
+      "risk": "review",
+      "reason": "Likely generated build output or compiler cache",
+      "advice": "Verify it is generated and not checked-in or manually produced content.",
+      "bytes": 5153960755,
+      "files": 1930,
+      "modified": 1794740000,
+      "partial": false
+    },
+    {
+      "path": "C:/Users/demo/AppData/Local/npm-cache/_cacache",
+      "category": "Tool caches",
+      "risk": "review",
+      "reason": "Recognized package/tool cache",
+      "advice": "Prefer the tool\u2019s own cleanup command. Cached downloads may be needed offline.",
+      "bytes": 4939212390,
+      "files": 9128,
+      "modified": 1794820000,
+      "partial": false
+    },
+    {
+      "path": "C:/Users/demo/.claude/projects",
+      "category": "Agent history",
+      "risk": "protect",
+      "reason": "Coding agent history, logs or project state",
+      "advice": "May contain conversations, memory and recovery data. Review retention inside the agent; do not blindly remove.",
+      "bytes": 4187593113,
+      "files": 287,
+      "modified": 1794900000,
+      "partial": false
+    },
+    {
+      "path": "C:/Users/demo/projects/api/.venv",
+      "category": "Dependencies",
+      "risk": "rebuild",
+      "reason": "Installed dependencies or virtual environment",
+      "advice": "Confirm dependency manifests and lockfiles exist; reinstall with the original package manager if needed.",
+      "bytes": 3435973836,
+      "files": 19712,
+      "modified": 1794580000,
+      "partial": false
+    },
+    {
+      "path": "C:/Users/demo/projects/rust-app/target",
+      "category": "Build outputs",
+      "risk": "review",
+      "reason": "Likely generated build output or compiler cache",
+      "advice": "Verify it is generated and not checked-in or manually produced content.",
+      "bytes": 2254857830,
+      "files": 1297,
+      "modified": 1794980000,
+      "partial": false
+    }
+  ],
+  "omitted_items": 0,
+  "errors": [],
+  "note": "Fictional example"
+}
