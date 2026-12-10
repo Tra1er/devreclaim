@@ -1,5 +1,11 @@
 # DevReclaim
 
+![ DevReclaim — See where your development storage goes. ](docs/aurora-banner.svg)
+
+[Digital Works](https://tra1er.github.io/digital-work-portfolio/) · [Download source](https://github.com/Tra1er/devreclaim/archive/refs/heads/main.zip) · [Report an issue](https://github.com/Tra1er/devreclaim/issues)
+
+---
+
 A read-only disk usage scanner for development folders. Find large dependencies, build output, tool caches and coding-agent workspaces before deciding what to remove. Runs locally with Python and a browser.
 
 **Status:** 0.1.0 preview. Linux tests pass; Windows and macOS still need hands-on testing.
