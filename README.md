@@ -2,7 +2,7 @@
 
 ![ DevReclaim — See where your development storage goes. ](docs/aurora-banner.svg)
 
-[Digital Works](https://tra1er.github.io/digital-work-portfolio/) · [Download source](https://github.com/Tra1er/devreclaim/archive/refs/heads/main.zip) · [Report an issue](https://github.com/Tra1er/devreclaim/issues)
+[Digital Works](https://tra1er.github.io/digital-work-portfolio/) · [v0.1.0 preview release](https://github.com/Tra1er/devreclaim/releases/tag/v0.1.0) · [Download wheel](https://github.com/Tra1er/devreclaim/releases/download/v0.1.0/devreclaim-0.1.0-py3-none-any.whl) · [Download source](https://github.com/Tra1er/devreclaim/archive/refs/heads/main.zip) · [Report an issue](https://github.com/Tra1er/devreclaim/issues)
 
 ---
 
@@ -15,6 +15,7 @@ A read-only disk usage scanner for development folders. Find large dependencies,
 Requires Python 3.10+ and a modern browser. No third-party Python dependencies.
 
 - **Windows:** download the source ZIP from GitHub and extract it, double-click `Start-Windows.bat`.
+- **Optional wheel install:** download the `.whl` from the release page, then run `python -m pip install devreclaim-0.1.0-py3-none-any.whl` and `python -m devreclaim ui`.
 - **macOS / Linux:** open a terminal in this directory and run `python3 -m devreclaim ui` (or `./start.sh`).
 - **CLI:** `python -m devreclaim scan /absolute/path/to/projects` prints JSON; add `--known` to include detected tool folders.
 
@@ -39,14 +40,14 @@ Heuristics intentionally err toward manual review. `.git` files may also represe
 - Live file/byte counts and cancellable scans (indeterminate progress because a total is not known in advance).
 - Category breakdown, size/date sorting, search, filters, explanations and the ten largest immediate entries per finding.
 - JSON and CSV reports. Reports contain local paths; review before sharing.
-- Metadata-only scans; no file content reads, deletion, or shell commands. Symlinks, Windows reparse points, cross-device mounts and `.git` directories are skipped. No admin access needed.
+- Metadata-only scans; no file content reads, deletion, or shell commands. Symlinks, Windows reparse points, cross-device mounts on POSIX and `.git` directories are skipped. No admin access needed.
 - Logical byte totals, not disk-allocation estimates. Hardlinks counted once when stable IDs are available. Sparse files, compression, shared blocks and active writes can affect estimates. The first encountered hardlink receives its classification. Up to 5,000 largest findings are exported, with totals covering all findings; diagnostic details are capped at 100 errors.
 
 ## Safety and limitations
 
 This is an early **v0.1.0** preview, not a cleanup engine. No claims are made about whether files are unused, uncommitted changes exist, or exact space that deletion would free. Use the original tool's supported cleanup mechanism only after checking what is backed up and reproducible. Scanning is not a security sandbox; avoid untrusted or changing directory trees. Metadata scans can still cause OS or filesystem activity; don't point at network shares, removable media or cloud-synced placeholders if you want to avoid that. Paths on inaccessible drives may fail or take time to respond. Cancellation is cooperative and cannot interrupt a stalled filesystem operation.
 
-Detection is based on common paths, not exhaustive tool discovery. Custom paths can be entered manually. Some Windows and macOS configurations use reparse points or linked path components and will be skipped. Linux test results are included in the release notes; Windows/macOS CI is configured but not yet run here.
+Detection is based on common paths, not exhaustive tool discovery. Custom paths can be entered manually. Some Windows and macOS configurations use reparse points or linked path components and will be skipped. The release CI suite passes on Ubuntu and Windows with Python 3.10–3.13. macOS testing remains pending for this preview.
 
 ## Development
 
