@@ -1,0 +1,50 @@
+name: Publish Release
+
+on:
+  workflow_run:
+    workflows: ["Tests"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build source and wheel distributions
+        run: |
+          python -m pip install --upgrade build
+          python -m build --outdir dist
+          python - <<'PY'
+          import glob, zipfile
+          wheel = glob.glob('dist/*.whl')[0]
+          with zipfile.ZipFile(wheel) as archive:
+              names = archive.namelist()
+              for asset in ('web/index.html', 'web/app.js', 'web/style.css'):
+                  assert any(name.endswith(asset) for name in names), f'DevReclaim {asset} missing from wheel'
+          PY
+      - name: Smoke-test installed wheel
+        run: |
+          python -m pip install --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          python -m devreclaim --version
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(python -c 'from devreclaim import __version__; print(__version__)')"
+          TAG="v${VERSION}"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; leaving it unchanged."
+          else
+            gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "${{ github.event.workflow_run.head_sha }}" --title "DevReclaim ${VERSION} — Public preview" --notes-file RELEASE-NOTES.md --prerelease
+          fi
