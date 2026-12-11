@@ -4,7 +4,7 @@ from devreclaim.scanner import scan
 
 class ScannerTests(unittest.TestCase):
     def setUp(self):
-        self.tmp=tempfile.TemporaryDirectory(dir=Path.home()); self.addCleanup(self.tmp.cleanup); self.root=Path(self.tmp.name).resolve()
+        base=Path.cwd().anchor if os.name=='nt' else None; self.tmp=tempfile.TemporaryDirectory(dir=base); self.addCleanup(self.tmp.cleanup); self.root=Path(self.tmp.name).resolve()
     def file(self,name,bytes=10):
         p=self.root/name; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(b'x'*bytes); return p
     def test_project_and_no_double_count(self):
