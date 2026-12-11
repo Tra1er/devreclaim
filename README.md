@@ -8,7 +8,7 @@
 
 A read-only disk usage scanner for development folders. Find large dependencies, build output, tool caches and coding-agent workspaces before deciding what to remove. Runs locally with Python and a browser.
 
-**Status:** 0.1.0 preview. Automated tests run across Ubuntu, Windows and macOS with Python 3.10–3.13. Browser-level interaction and manual device testing are still recommended before relying on scans for important storage decisions.
+**Status:** 0.1.0 preview. Automated tests run on Ubuntu and Windows with Python 3.10–3.13. macOS testing remains pending. Browser-level interaction and manual device testing are still recommended before relying on scans for important storage decisions.
 
 ## Installation and usage
 
