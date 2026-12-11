@@ -140,7 +140,7 @@ def scan(paths, cancel=None, progress: Callable|None=None, *, known=None, max_ro
                     for entry in entries:
                         if cancel.is_set(): break
                         try:
-                            es=entry.stat(follow_symlinks=False)
+                            es=os.stat(entry.path,follow_symlinks=False) if os.name == 'nt' else entry.stat(follow_symlinks=False)
                             if is_link(es) or (os.name != 'nt' and es.st_dev != device): counts['skipped_links_or_mounts']+=1; continue
                             if stat.S_ISDIR(es.st_mode): stack.append((Path(entry.path),owner)); continue
                             if not stat.S_ISREG(es.st_mode): counts['skipped_special']+=1; continue
