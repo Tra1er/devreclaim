@@ -43,6 +43,8 @@ def safe_root(path):
     # Reject symlinks/junctions in the selected path, not just its final component.
     raw = Path(os.path.abspath(os.path.expanduser(str(path))))
     for component in reversed((raw, *raw.parents)):
+        # A Windows drive root is a volume mount point, not a user-selected linked directory.
+        if component == Path(component.anchor): continue
         if is_link(component.lstat()): raise ValueError(f'Linked or reparse-point path: {component}')
     if not stat.S_ISDIR(raw.lstat().st_mode): raise ValueError('Not a directory')
     return raw
