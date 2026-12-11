@@ -30,8 +30,8 @@ class ScannerTests(unittest.TestCase):
         f=self.file('data/file',100)
         try: os.link(f,self.root/'alias')
         except OSError: self.skipTest('hardlinks unavailable')
-        info=f.stat()
-        if not info.st_ino or info.st_nlink < 2: self.skipTest('stable hardlink identifiers unavailable on this filesystem')
+        info=f.stat(); alias_info=(self.root/'alias').stat()
+        if not info.st_ino or info.st_nlink < 2 or (info.st_dev,info.st_ino)!=(alias_info.st_dev,alias_info.st_ino): self.skipTest('stable hardlink identifiers unavailable on this filesystem')
         r=scan([self.root],known={}); self.assertEqual(r['counts']['bytes'],100); self.assertEqual(r['counts']['skipped_hardlinks'],1)
     def test_cancel(self):
         self.file('app/package.json'); self.file('app/node_modules/data',100); flag=threading.Event(); flag.set(); r=scan([self.root],flag,known={}); self.assertTrue(r['cancelled']); self.assertEqual(r['items'],[])
