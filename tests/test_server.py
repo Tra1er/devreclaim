@@ -26,7 +26,7 @@ class ServerTests(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as e: self.request('/',headers={'Host':'evil.example'})
         self.assertEqual(e.exception.code,403)
     def test_scan_roundtrip(self):
-        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]) as tmp:
+        with tempfile.TemporaryDirectory(dir=Path.home()) as tmp:
             root=Path(tmp).resolve(); (root/'app/node_modules').mkdir(parents=True); (root/'app/package.json').write_text('{}'); (root/'app/node_modules/data').write_bytes(b'x'*1024)
             with self.request('/api/scan',{'paths':[str(root)]}) as r: self.assertEqual(r.status,202)
             for _ in range(100):
