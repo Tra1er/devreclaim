@@ -126,7 +126,7 @@ def scan(paths, cancel=None, progress: Callable|None=None, *, known=None, max_ro
             p, owner=stack.pop()
             try:
                 s=p.lstat()
-                if is_link(s) or s.st_dev!=device: counts['skipped_links_or_mounts']+=1; continue
+                if is_link(s) or (os.name != 'nt' and s.st_dev != device): counts['skipped_links_or_mounts']+=1; continue
                 if not stat.S_ISDIR(s.st_mode): continue
                 counts['directories']+=1
                 if p.name=='.git': counts['skipped_git_metadata']+=1; continue
@@ -141,7 +141,7 @@ def scan(paths, cancel=None, progress: Callable|None=None, *, known=None, max_ro
                         if cancel.is_set(): break
                         try:
                             es=entry.stat(follow_symlinks=False)
-                            if is_link(es) or es.st_dev!=device: counts['skipped_links_or_mounts']+=1; continue
+                            if is_link(es) or (os.name != 'nt' and es.st_dev != device): counts['skipped_links_or_mounts']+=1; continue
                             if stat.S_ISDIR(es.st_mode): stack.append((Path(entry.path),owner)); continue
                             if not stat.S_ISREG(es.st_mode): counts['skipped_special']+=1; continue
                             counts['files']+=1
