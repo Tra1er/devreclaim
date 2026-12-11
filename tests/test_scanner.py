@@ -9,7 +9,7 @@ class ScannerTests(unittest.TestCase):
         p=self.root/name; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(b'x'*bytes); return p
     def test_project_and_no_double_count(self):
         self.file('app/package.json',3); self.file('app/node_modules/pkg/data',100); self.file('app/node_modules/pkg/node_modules/other',50); self.file('app/dist/app.js',20); self.file('app/src/index.js',8)
-        r=scan([self.root,self.root/'app'],known={}); self.assertEqual(len(r['roots']),1); self.assertEqual(r['counts']['bytes'],181); self.assertEqual(r['counts']['review_bytes'],170); self.assertEqual(len(r['items']),2)
+        r=scan([self.root,self.root/'app'],known={}); self.assertEqual(len(r['roots']),1,r['errors']); self.assertEqual(r['counts']['bytes'],181); self.assertEqual(r['counts']['review_bytes'],170); self.assertEqual(len(r['items']),2)
     def test_agent_protection(self):
         self.file('agent/workspaces/repo/.git',1); self.file('agent/workspaces/repo/package.json',3); self.file('agent/workspaces/repo/node_modules/file',200)
         a=self.root/'agent/workspaces'; r=scan([self.root],known={str(a):'worktrees'}); self.assertEqual(r['counts']['protected_bytes'],204); self.assertEqual(len(r['items']),1)
